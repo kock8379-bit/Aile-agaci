@@ -88,8 +88,7 @@ main{position:relative;z-index:1}
 </style>
 <section id="yardim">
   <div class="wrap">
-    <p class="ysub">Staj maaşı yılbaşına yetmiyor. Her katkı bir tuğla sayılır.</p>
-    <button id="ybtn" type="button" aria-expanded="false" aria-controls="ybox"><b>Bitik mühendise yardım</b><small id="yhint">Dokun, bilgiler açılsın</small></button>
+    <button id="ybtn" type="button" aria-expanded="false" aria-controls="ybox"><b>Bitik mühendise yardım</b><small id="yhint">Butona bas</small></button>
     <div id="ybox" hidden>
       <button id="yiban" class="ycopy" type="button"><span>IBAN</span><code>TR25 0006 4000 0011 2830 2852 50</code><em>Kopyalamak için dokun</em></button>
       <button id="yname" class="ycopy" type="button"><span>Alıcı adı</span><code>Abdulkadir Aydın</code><em>Kopyalamak için dokun</em></button>
@@ -291,7 +290,7 @@ async function kopyala(t,msg){
   catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
   $('ynote').textContent=msg;clearTimeout(kopyala.t);kopyala.t=setTimeout(()=>$('ynote').textContent='',3000);
 }
-$('ybtn').addEventListener('click',()=>{const b=$('ybox'),open=b.hidden;b.hidden=!open;$('ybtn').setAttribute('aria-expanded',open);$('yhint').textContent=open?'Kapatmak için dokun':'Dokun, bilgiler açılsın';if(open)confetti(60)});
+$('ybtn').addEventListener('click',()=>{const b=$('ybox'),open=b.hidden;b.hidden=!open;$('ybtn').setAttribute('aria-expanded',open);$('yhint').textContent=open?'Kapatmak için dokun':'Butona bas';if(open)confetti(60)});
 $('yiban').addEventListener('click',()=>kopyala('TR250006400000112830285250','IBAN kopyalandı! Mühendisin teşekkür ediyor.'));
 $('yname').addEventListener('click',()=>kopyala('Abdulkadir Aydın','İsim kopyalandı.'));
 render();
