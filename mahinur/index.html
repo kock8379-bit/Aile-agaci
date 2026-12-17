@@ -143,6 +143,26 @@ button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 </section>
 
 <style>
+#delir{background:var(--deep);text-align:center}
+#delir .lead{margin-inline:auto}
+#dbtn{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;padding:20px;font:700 clamp(26px,7vw,36px)/1.05 Fredoka,sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#ff9db5,#d7193a 55%,#7a0a1d);box-shadow:0 12px 0 #5a0715,0 0 60px #d7193a88;transition:transform .1s}
+#dbtn:active{transform:translateY(8px) scale(.97);box-shadow:0 4px 0 #5a0715}
+#dbtn.gir{animation:dsal .5s}
+@keyframes dsal{20%{transform:rotate(-8deg) scale(1.05)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg) scale(1.03)}80%{transform:rotate(3deg)}}
+#dsoz{min-height:64px;margin:26px auto 0;max-width:520px;background:#fff;color:var(--deep);border-radius:20px;padding:16px 20px;font:700 clamp(19px,4vw,24px)/1.3 Fredoka,sans-serif}
+#dsay{margin-top:14px;font-weight:800;color:var(--soft)}
+</style>
+<section id="delir">
+  <div class="wrap card">
+    <h2>Kadir'i delirtme butonu</h2>
+    <p class="lead">Her basışta Kadir biraz daha delirir. Sorumluluk kabul edilmez.</p>
+    <button id="dbtn" type="button">Kadir'i delirt</button>
+    <div id="dsoz">Hadi bas bakalım, Kadir şu an çok sakin.</div>
+    <div id="dsay"></div>
+  </div>
+</section>
+
+<style>
 #yik{background:var(--red);text-align:center}
 #yik .lead{margin-inline:auto;color:#ffe3e8}
 #bomb{background:#fff;color:var(--red);font-size:clamp(20px,4vw,26px);padding:22px 34px;box-shadow:0 10px 0 #8d0c22;transition:transform .1s}
@@ -314,6 +334,12 @@ $('bomb').addEventListener('click',async()=>{
 });
 ov.addEventListener('click',()=>{if(!busy)ov.style.display='none'});
 
+
+/* kadiri delirt */
+const DL=['Kadir: "Tamam sakinim. Sakinim."','Kadir sol gözünden seğirmeye başladı.','Kadir: "Mahinur lütfen..."','Kadir şantiyeye kaçmayı düşünüyor.','Kadir: "5 dakika dedin, 47 dakika oldu!"','Kadir derin nefes alıyor. İşe yaramıyor.','Kadir: "Ben ne yaptım şimdi?"','Kadir betonun bile bu kadar sabırlı olmadığını fark etti.','Kadir: "Şimdi ararım ve burayı yığarım!" (Senden öğrendi.)','Kadir resmen delirdi. Bir sarılmayla düzelir.'];
+store.dl=store.dl||0;const dsay=()=>$('dsay').textContent=store.dl?'Kadir toplam '+store.dl+' kez delirtildi':'';dsay();
+$('dbtn').addEventListener('click',()=>{store.dl++;save();dsay();const b=$('dbtn');b.classList.remove('gir');void b.offsetWidth;b.classList.add('gir');
+  $('dsoz').textContent=DL[(store.dl-1)%DL.length];confetti(store.dl%10===0?300:90)});
 /* dovme */
 const L=['Ay! Ne yaptım ki?','Tamam, bulaşığı ben yıkarım!','Yüzüme değil, yarın şantiyeye gideceğim!','Bunu hak edecek ne yaptım, bir ipucu?','Ama seni seviyorum!','Haklısın. Her zaman haklısın.','Pişmanım. Neden bilmiyorum ama pişmanım.','Arama yok ama değil mi? Burayı yığma!','Bu sevgi miydi tokat mı, anlamadım.','Tamam tamam, film seçme hakkı senin!','Annene söylerim bak!','Bir dahakine mesajı görüldüde bırakmam!','Tamam, alıklık yapmıyorum! Şu an. Şu saniye.','Seni çıldırtmadım ki! Biraz çıldırttım. Azıcık.','Alığım ama senin alığınım!'];
 const guy=$('guy');let hp=100,li=-1;store.d=store.d||0;
