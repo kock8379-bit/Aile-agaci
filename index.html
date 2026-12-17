@@ -298,7 +298,7 @@ try{
   if(firebaseConfig.projectId==='BURAYA')throw 0;
   db=getFirestore(initializeApp(firebaseConfig));
   onSnapshot(query(collection(db,'susler'),orderBy('at')),s=>{
-    list=s.docs.map(x=>{const v=x.data();return{id:x.id,n:String(v.n||'').slice(0,30),t:String(v.t||'').slice(0,280),img:safeImg(v.img),c:v.c,at:+v.at||0}});render()},
+    list=s.docs.map(x=>{const v=x.data();return{id:x.id,n:String(v.n||'').slice(0,30),t:String(v.t||'').slice(0,280),img:safeImg(v.img),c:String(v.c||''),at:+v.at||0}}).filter(o=>!o.c.startsWith('s#'));render()},
     ()=>{$('empty').textContent='Süsler yüklenemedi'});
 }catch(e){$('empty').textContent='Site henüz Firebase\'e bağlanmadı'}
 </script>

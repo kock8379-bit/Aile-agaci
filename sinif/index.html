@@ -249,7 +249,7 @@ $('of').addEventListener('submit',async e=>{e.preventDefault();
   const n=$('who').value.trim().slice(0,30),t=$('msg').value.trim().slice(0,280);
   if(!t&&!img){$('note').textContent='Bir mesaj yaz ya da fotoğraf ekle.';return}
   $('add').disabled=true;$('note').textContent='Asılıyor...';ls.set('sinif-ad',n);
-  try{const r=await addDoc(collection(db,'sinif'),{n,t,img,c:COL[selC],at:Date.now(),k:SIFRE});
+  try{const r=await addDoc(collection(db,'susler'),{n,t,img,c:'s'+COL[selC],at:Date.now(),k:'1982'});
     newId=r.id;$('msg').value='';img='';$('file').value='';$('prev').style.display='none';
     $('note').textContent='Süsün asıldı, herkes görebilir!';confetti(80)}
   catch(err){$('note').textContent='Süs asılamadı. İnternetini kontrol edip tekrar dene.'}
@@ -261,8 +261,8 @@ render();
 try{
   if(firebaseConfig.projectId==='BURAYA')throw 0;
   db=getFirestore(initializeApp(firebaseConfig));
-  onSnapshot(query(collection(db,'sinif'),orderBy('at')),s=>{
-    list=s.docs.map(x=>{const v=x.data();return{id:x.id,n:String(v.n||'').slice(0,30),t:String(v.t||'').slice(0,280),img:safeImg(v.img),c:v.c,at:+v.at||0}});render()},
+  onSnapshot(query(collection(db,'susler'),orderBy('at')),s=>{
+    list=s.docs.map(x=>{const v=x.data();return{id:x.id,n:String(v.n||'').slice(0,30),t:String(v.t||'').slice(0,280),img:safeImg(v.img),c:String(v.c||''),at:+v.at||0}}).filter(o=>o.c.startsWith('s#')).map(o=>({...o,c:o.c.slice(1)}));render()},
     ()=>{$('empty').textContent='Süsler yüklenemedi'});
 }catch(e){$('empty').textContent='Site henüz Firebase\'e bağlanmadı'}
 </script>
