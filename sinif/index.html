@@ -265,7 +265,7 @@ $('of').addEventListener('submit',async e=>{e.preventDefault();
 });
 
 
-const BTN=[['İrem anlar butonu','#e0416f'],['Hasım Ela butonu','#c04de0'],['Çolom butonu','#2f8fe0'],['Mükremin Hoca butonu','#e07a1f'],['Ahmet Kaan Hoca butonu','#1f9d6b'],['Canımız Gözde Hocamız butonu','#d43a8a'],['Sucu Ferruh Hoca butonu','#2bb5c9']];
+const BTN=[['İrem anlar butonu','#e0416f'],['Hasım Ela butonu','#c04de0'],['Çolom butonu','#2f8fe0'],['Mükremin Hoca butonu','#e07a1f'],['Ahmet Kaan Hoca butonu','#1f9d6b'],['Canımız Gözde Hocamız butonu','#d43a8a'],['Sucu Ferruh Hoca butonu','#2bb5c9'],['PT Feyza butonu','#7a5cff'],['Yardımsever Aydanur butonu','#e0a800']];
 $('yuv').innerHTML=BTN.map(([t,k])=>`<button type="button" style="--k:${k}">${t}</button>`).join('');
 $('yuv').addEventListener('click',e=>{if(!e.target.closest('button'))return;confetti(240);setTimeout(()=>confetti(140),350)});
 render();
