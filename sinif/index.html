@@ -69,6 +69,13 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
+<style>
+#irem{text-align:center;padding-top:6px}
+#iremb{font:700 clamp(28px,7vw,44px)/1 Fredoka,sans-serif;padding:20px 44px;background:linear-gradient(180deg,#ff8fb3,#e0416f);box-shadow:0 8px 0 #8f1c3e,0 0 40px #ff8fb355;transition:transform .1s}
+#iremb:active{transform:translateY(5px) scale(.98);box-shadow:0 3px 0 #8f1c3e}
+</style>
+<section id="irem"><button id="iremb" type="button">İrem anlar</button></section>
+
 
 <style>
 #agac{padding-top:20px}
@@ -257,6 +264,7 @@ $('of').addEventListener('submit',async e=>{e.preventDefault();
 });
 
 
+$('iremb').addEventListener('click',()=>{confetti(260);setTimeout(()=>confetti(160),350)});
 render();
 try{
   if(firebaseConfig.projectId==='BURAYA')throw 0;
