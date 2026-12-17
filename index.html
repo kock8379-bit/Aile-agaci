@@ -70,6 +70,27 @@ main{position:relative;z-index:1}
 </section>
 
 <style>
+#yardim{padding-top:10px;text-align:center}
+#yardim .wrap{max-width:560px}
+#ybtn{width:100%;background:linear-gradient(180deg,#ffd54a,#f0a500);color:#1a1200;border-radius:28px;padding:22px 20px 18px;box-shadow:0 8px 0 #9a6a00,0 0 40px #ffd54a55;display:block;text-align:center;transition:transform .1s}
+#ybtn:active{transform:translateY(5px);box-shadow:0 3px 0 #9a6a00}
+#ybtn b{display:block;font:700 clamp(26px,6vw,38px)/1.05 Fredoka,sans-serif}
+#ybtn code{display:block;margin-top:12px;font:800 clamp(15px,4.2vw,21px) ui-monospace,Menlo,monospace;letter-spacing:.02em;background:#fff8;border-radius:12px;padding:10px 8px;overflow-wrap:anywhere}
+#ybtn small{display:block;margin-top:8px;font-weight:800;font-size:14px;opacity:.75}
+#yname{margin-top:14px;background:#ffffff14;border:2px solid #ffffff33;color:#fff;font:700 22px Fredoka,sans-serif;width:100%}
+#ynote{min-height:24px;margin-top:10px;color:var(--gold);font-weight:800}
+.ysub{color:var(--soft);margin:0 0 14px}
+</style>
+<section id="yardim">
+  <div class="wrap">
+    <p class="ysub">Staj maaşı yılbaşına yetmiyor. Her katkı bir tuğla sayılır.</p>
+    <button id="ybtn" type="button"><b>Mühendis Kadir'e yardım</b><code>TR25 0006 4000 0011 2830 2852 50</code><small>Dokun, IBAN kopyalansın</small></button>
+    <button id="yname" type="button">Abdulkadir Aydın</button>
+    <div id="ynote" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
 #agac{padding-top:20px}
 .tw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
 @media(max-width:820px){.tw{grid-template-columns:1fr}}
@@ -255,6 +276,15 @@ $('of').addEventListener('submit',async e=>{e.preventDefault();
   $('add').disabled=false;
 });
 
+
+/* yardim butonu: kopyala */
+async function kopyala(t,msg){
+  try{await navigator.clipboard.writeText(t)}
+  catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+  $('ynote').textContent=msg;clearTimeout(kopyala.t);kopyala.t=setTimeout(()=>$('ynote').textContent='',3000);
+}
+$('ybtn').addEventListener('click',()=>{kopyala('TR250006400000112830285250','IBAN kopyalandı! Mühendisin teşekkür ediyor.');confetti(60)});
+$('yname').addEventListener('click',()=>kopyala('Abdulkadir Aydın','İsim kopyalandı.'));
 render();
 try{
   if(firebaseConfig.projectId==='BURAYA')throw 0;
