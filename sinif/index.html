@@ -70,11 +70,12 @@ main{position:relative;z-index:1}
 </section>
 
 <style>
-#irem{text-align:center;padding-top:6px}
-#iremb{font:700 clamp(28px,7vw,44px)/1 Fredoka,sans-serif;padding:20px 44px;background:linear-gradient(180deg,#ff8fb3,#e0416f);box-shadow:0 8px 0 #8f1c3e,0 0 40px #ff8fb355;transition:transform .1s}
-#iremb:active{transform:translateY(5px) scale(.98);box-shadow:0 3px 0 #8f1c3e}
+#butonlar{padding-top:6px}
+.yuv{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,3vw,22px);max-width:900px;margin:0 auto}
+.yuv button{width:clamp(130px,30vw,170px);aspect-ratio:1;border-radius:50%;padding:12px;font:700 clamp(17px,4vw,21px)/1.1 Fredoka,sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#ffffff55,var(--k) 55%);box-shadow:0 7px 0 #0006,0 0 26px color-mix(in srgb,var(--k) 45%,transparent);transition:transform .1s;display:grid;place-items:center;text-shadow:0 2px 4px #0006}
+.yuv button:active{transform:translateY(5px) scale(.96);box-shadow:0 2px 0 #0006}
 </style>
-<section id="irem"><button id="iremb" type="button">İrem anlar</button></section>
+<section id="butonlar"><div class="yuv" id="yuv"></div></section>
 
 
 <style>
@@ -264,7 +265,9 @@ $('of').addEventListener('submit',async e=>{e.preventDefault();
 });
 
 
-$('iremb').addEventListener('click',()=>{confetti(260);setTimeout(()=>confetti(160),350)});
+const BTN=[['İrem anlar butonu','#e0416f'],['Hasım Ela butonu','#c04de0'],['Çolom butonu','#2f8fe0'],['Mükremin Hoca butonu','#e07a1f'],['Ahmet Kaan Hoca butonu','#1f9d6b'],['Canımız Gözde Hocamız butonu','#d43a8a'],['Sucu Ferruh Hoca butonu','#2bb5c9']];
+$('yuv').innerHTML=BTN.map(([t,k])=>`<button type="button" style="--k:${k}">${t}</button>`).join('');
+$('yuv').addEventListener('click',e=>{if(!e.target.closest('button'))return;confetti(240);setTimeout(()=>confetti(140),350)});
 render();
 try{
   if(firebaseConfig.projectId==='BURAYA')throw 0;
